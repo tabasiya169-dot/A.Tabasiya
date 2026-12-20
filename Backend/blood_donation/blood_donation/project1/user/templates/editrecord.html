@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Patient Record - Hospital Management</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(3, 37, 65, 0.85),
+                    rgba(14, 116, 144, 0.78)
+                ),
+                url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80');
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            min-height: 100vh;
+            padding: 35px 15px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+
+            background: #ffffff;
+
+            padding: 35px 40px;
+
+            border-radius: 16px;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+
+            border-top: 7px solid #0284c7;
+        }
+
+        /* Header */
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            color: #075985;
+            font-size: 29px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #475569;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Form Groups */
+
+        .form-group {
+            margin-bottom: 19px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+
+            color: #1e293b;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+        /* Input Fields */
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 2px solid #cbd5e1;
+
+            border-radius: 7px;
+
+            background: #f8fafc;
+
+            color: #172b3a;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+
+            border-color: #0284c7;
+
+            background: #ffffff;
+
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.13);
+        }
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 14px 28px;
+
+            border: none;
+            border-radius: 7px;
+
+            color: white !important;
+
+            text-decoration: none;
+
+            font-size: 15px;
+            font-weight: 900;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        /* Update Button */
+
+        .update-btn {
+            background: #047857;
+        }
+
+        .update-btn:hover {
+            background: #064e3b;
+            transform: translateY(-3px);
+
+            box-shadow: 0 6px 15px rgba(4, 120, 87, 0.25);
+        }
+
+        /* Back Button */
+
+        .back-btn {
+            background: #0369a1;
+        }
+
+        .back-btn:hover {
+            background: #075985;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+
+            color: #475569;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .footer span {
+            color: #dc2626;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <div class="icon">
+                🏥
+            </div>
+
+            <h1>Edit Patient Details</h1>
+
+            <p>Hospital Management System</p>
+
+        </div>
+
+        <!-- Edit Form -->
+
+        <form action="{% url 'editrecordprocess' patient.id %}" method="get">
+
+            <div class="form-group">
+
+                <label>Patient Name:</label>
+
+                <input
+                    type="text"
+                    name="text1"
+                    value="{{patient.patient_name}}"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Age:</label>
+
+                <input
+                    type="number"
+                    name="text2"
+                    value="{{patient.age}}"
+                    min="0"
+                    max="120"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Blood Group:</label>
+
+                <select name="text3" required>
+
+                    <option value="A+" {% if patient.blood_group == "A+" %}selected{% endif %}>A+</option>
+
+                    <option value="A-" {% if patient.blood_group == "A-" %}selected{% endif %}>A-</option>
+
+                    <option value="B+" {% if patient.blood_group == "B+" %}selected{% endif %}>B+</option>
+
+                    <option value="B-" {% if patient.blood_group == "B-" %}selected{% endif %}>B-</option>
+
+                    <option value="O+" {% if patient.blood_group == "O+" %}selected{% endif %}>O+</option>
+
+                    <option value="O-" {% if patient.blood_group == "O-" %}selected{% endif %}>O-</option>
+
+                    <option value="AB+" {% if patient.blood_group == "AB+" %}selected{% endif %}>AB+</option>
+
+                    <option value="AB-" {% if patient.blood_group == "AB-" %}selected{% endif %}>AB-</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Blood Donation Status:</label>
+
+                <select name="text4" required>
+
+                    <option value="Needed" {% if patient.status == "Needed" %}selected{% endif %}>
+                        Needed
+                    </option>
+
+                    <option value="Received" {% if patient.status == "Received" %}selected{% endif %}>
+                        Received
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Appointment Date:</label>
+
+                <input
+                    type="date"
+                    name="text5"
+                    value="{{patient.appointment_date|date:'Y-m-d'}}"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Symptoms:</label>
+
+                <input
+                    type="text"
+                    name="text6"
+                    value="{{patient.symptoms}}"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Donor Name:</label>
+
+                <input
+                    type="text"
+                    name="text7"
+                    value="{{patient.donor_name}}"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Donor Contact:</label>
+
+                <input
+                    type="text"
+                    name="text8"
+                    value="{{patient.donor_contact}}"
+                >
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="button-group">
+
+                <input
+                    type="submit"
+                    value="✓ Update Record"
+                    class="btn update-btn"
+                >
+
+                <a href="{% url 'loaddata' %}" class="btn back-btn">
+                    ← Back
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <span>❤️</span> Save Lives | Donate Blood | Serve Humanity
+
+        </div>
+
+    </div>
+
+</body>
+</html>

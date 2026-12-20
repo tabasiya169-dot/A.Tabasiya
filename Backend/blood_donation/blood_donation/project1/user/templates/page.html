@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital - Patient Records</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:
+                linear-gradient(135deg,
+                rgba(219, 239, 250, 0.96),
+                rgba(220, 242, 233, 0.94)),
+                url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80');
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            min-height: 100vh;
+            padding: 35px 20px;
+            color: #172b3a;
+            font-weight: 600;
+        }
+
+        /* Header */
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            color: #073b5c;
+            font-size: 36px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            text-transform: capitalize;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.8);
+        }
+
+        .header p {
+            color: #243b53;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1500px;
+            margin: auto;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 14px;
+
+            box-shadow: 0 12px 35px rgba(0, 35, 65, 0.20);
+
+            border-top: 7px solid #0369a1;
+        }
+
+        .section-title {
+            color: #073b5c;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 28px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        /* Table Wrapper */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 2px solid #b8cbd8;
+            border-radius: 8px;
+        }
+
+        /* Table */
+
+        table {
+            width: 100%;
+            min-width: 1200px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        th {
+            background: #063b60;
+            color: #ffffff;
+            padding: 17px 13px;
+
+            font-size: 14px;
+            font-weight: 900;
+
+            text-transform: capitalize;
+            letter-spacing: 0.4px;
+
+            border: 1px solid #245675;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 13px;
+
+            text-align: center;
+
+            color: #172b3a;
+            font-size: 15px;
+            font-weight: 700;
+
+            border: 1px solid #cbd5e1;
+            white-space: normal;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #eaf4fb;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        tbody tr:hover {
+            background-color: #cce9fa;
+            transition: 0.2s;
+        }
+
+        /* Blood Group */
+
+        .blood {
+            color: #b91c1c;
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        /* Status and Data */
+
+        td {
+            line-height: 1.5;
+        }
+
+        /* Common Button Style */
+
+        .btn {
+            display: inline-block;
+            padding: 10px 17px;
+
+            border: 2px solid transparent;
+            border-radius: 6px;
+
+            text-decoration: none;
+            color: #ffffff !important;
+
+            font-size: 14px;
+            font-weight: 900;
+
+            cursor: pointer;
+            transition: 0.25s;
+
+            white-space: nowrap;
+        }
+
+        /* Edit Button */
+
+        .edit-btn {
+            background-color: #0369a1;
+            border-color: #075985;
+        }
+
+        .edit-btn:hover {
+            background-color: #03456b;
+            transform: translateY(-2px);
+        }
+
+        /* Delete Button */
+
+        .delete-btn {
+            background-color: #c62828 !important;
+            border-color: #991b1b !important;
+            color: #ffffff !important;
+        }
+
+        .delete-btn:hover {
+            background-color: #8e0000 !important;
+            border-color: #7f1d1d !important;
+            transform: translateY(-2px);
+        }
+
+        /* Add Patient Button */
+
+        .add-section {
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .add-btn {
+            display: inline-block;
+
+            background: #047857;
+            color: #ffffff !important;
+
+            padding: 15px 30px;
+            border: 2px solid #065f46;
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-size: 16px;
+            font-weight: 900;
+
+            letter-spacing: 0.3px;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #064e3b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 100, 70, 0.25);
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 32px;
+
+            color: #073b5c;
+            font-size: 18px;
+            font-weight: 900;
+
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive Design */
+
+        @media(max-width: 768px) {
+
+            body {
+                padding: 20px 10px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .header p {
+                font-size: 14px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            td {
+                font-size: 14px;
+            }
+
+            th {
+                font-size: 13px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🏥 Hospital Management System</h1>
+        <p>Blood Donation & Patient Records Management</p>
+    </div>
+
+    <div class="container">
+
+        <h2 class="section-title">
+            🩺 Patient Records
+        </h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient Name</th>
+                        <th>Age</th>
+                        <th>Blood Group</th>
+                        <th>Status</th>
+                        <th>Appointment Date</th>
+                        <th>Symptoms</th>
+                        <th>Donor Name</th>
+                        <th>Donor Contact</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for x in tabasiyarecords %}
+
+                    <tr>
+                        <td>{{x.id}}</td>
+                        <td>{{x.patient_name}}</td>
+                        <td>{{x.age}}</td>
+
+                        <td class="blood">
+                            {{x.blood_group}}
+                        </td>
+
+                        <td>{{x.status}}</td>
+                        <td>{{x.appointment_date}}</td>
+                        <td>{{x.symptoms}}</td>
+                        <td>{{x.donor_name}}</td>
+                        <td>{{x.donor_contact}}</td>
+
+                        <td>
+                            <a class="btn edit-btn"
+                               href="{% url 'editrecord' x.id %}">
+                                ✏ Edit
+                            </a>
+                        </td>
+
+                        <td>
+                            <a class="btn delete-btn"
+                               href="{% url 'getdeleteprocess' x.id %}"
+                               onclick="return confirm('Are you sure you want to delete this patient record?');">
+                                🗑 Delete
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="add-section">
+
+            <a href="{% url 'addrecord' %}" class="add-btn">
+                + Add New Patient Record
+            </a>
+
+        </div>
+
+        <div class="footer">
+            ❤️ Save Lives | Donate Blood | Serve Humanity
+        </div>
+
+    </div>
+
+</body>
+</html>

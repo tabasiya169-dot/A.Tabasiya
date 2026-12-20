@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Patient Record - Hospital Management</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(3, 37, 65, 0.82),
+                    rgba(14, 116, 144, 0.75)
+                ),
+                url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=80');
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            min-height: 100vh;
+            padding: 35px 15px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Form Container */
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+
+            background: #ffffff;
+
+            padding: 35px 40px;
+
+            border-radius: 16px;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+
+            border-top: 7px solid #0284c7;
+        }
+
+        /* Heading */
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            color: #075985;
+            font-size: 29px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #475569;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Form Groups */
+
+        .form-group {
+            margin-bottom: 19px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+
+            color: #1e293b;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+        /* Input and Select Fields */
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 2px solid #cbd5e1;
+
+            border-radius: 7px;
+
+            background: #f8fafc;
+
+            color: #172b3a;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+
+            border-color: #0284c7;
+
+            background: #ffffff;
+
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.13);
+        }
+
+        input::placeholder {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 13px 28px;
+
+            border: none;
+            border-radius: 7px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 15px;
+            font-weight: 900;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        /* Add Button */
+
+        .add-btn {
+            background: #047857;
+        }
+
+        .add-btn:hover {
+            background: #064e3b;
+            transform: translateY(-3px);
+
+            box-shadow: 0 6px 15px rgba(4, 120, 87, 0.25);
+        }
+
+        /* Back Button */
+
+        .back-btn {
+            background: #0369a1;
+        }
+
+        .back-btn:hover {
+            background: #075985;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+
+            color: #475569;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .footer span {
+            color: #dc2626;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <div class="icon">
+                🩸
+            </div>
+
+            <h1>Add Patient Details</h1>
+
+            <p>Hospital Management System</p>
+
+        </div>
+
+        <!-- Patient Form -->
+
+        <form action="{% url 'addrecordprocess' %}" method="get">
+
+            <div class="form-group">
+
+                <label>Patient Name:</label>
+
+                <input
+                    type="text"
+                    name="text1"
+                    placeholder="Enter patient name"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Age:</label>
+
+                <input
+                    type="number"
+                    name="text2"
+                    placeholder="Enter patient age"
+                    min="0"
+                    max="120"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Blood Group:</label>
+
+                <select name="text3" required>
+
+                    <option value="">Select Blood Group</option>
+
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Blood Donation Status:</label>
+
+                <select name="text4" required>
+
+                    <option value="">Select Status</option>
+
+                    <option>Needed</option>
+                    <option>Received</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Appointment Date:</label>
+
+                <input
+                    type="date"
+                    name="text5"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Symptoms:</label>
+
+                <input
+                    type="text"
+                    name="text6"
+                    placeholder="Enter patient symptoms"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Donor Name:</label>
+
+                <input
+                    type="text"
+                    name="text7"
+                    placeholder="Enter donor name"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Donor Contact:</label>
+
+                <input
+                    type="text"
+                    name="text8"
+                    placeholder="Enter donor contact number"
+                >
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="button-group">
+
+                <input
+                    type="submit"
+                    value="Add Patient Record"
+                    class="btn add-btn"
+                >
+
+                <a href="{% url 'loaddata' %}" class="btn back-btn">
+                    ← Back
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <span>❤️</span> Save Lives | Donate Blood | Serve Humanity
+
+        </div>
+
+    </div>
+
+</body>
+</html>

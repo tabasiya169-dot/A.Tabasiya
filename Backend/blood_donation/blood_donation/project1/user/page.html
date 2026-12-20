@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Records</title>
+
+    <style>
+        body {
+            background-color:#ffe6e6;
+            font-family:Arial;
+            text-align:center;
+            padding:20px;
+        }
+
+        h1 {
+            color:red;
+        }
+
+        table {
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th {
+            background:#d93636;
+            color:white;
+            padding:12px;
+        }
+
+        td {
+            padding:10px;
+            border:1px solid pink;
+        }
+
+        a {
+            background:#d93636;
+            color:white;
+            padding:8px 12px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>🩸 Blood Donation Database Management</h1>
+
+    <h2>Patient Records</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Patient Name</th>
+            <th>Age</th>
+            <th>Blood Group</th>
+            <th>Status</th>
+            <th>Appointment Date</th>
+            <th>Symptoms</th>
+            <th>Donor Name</th>
+            <th>Donor Contact</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+
+        {% for x in tabasiyarecords %}
+
+        <tr>
+
+            <td>{{x.id}}</td>
+            <td>{{x.patient_name}}</td>
+            <td>{{x.age}}</td>
+            <td>{{x.blood_group}}</td>
+            <td>{{x.status}}</td>
+            <td>{{x.appointment_date}}</td>
+            <td>{{x.symptoms}}</td>
+            <td>{{x.donor_name}}</td>
+            <td>{{x.donor_contact}}</td>
+
+            <td>
+                <a href="{% url 'editrecord' x.id %}">Edit</a>
+            </td>
+
+            <td>
+                <a href="{% url 'getdeleteprocess' x.id %}">Delete</a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <a href="{% url 'addrecord' %}">Add Patient Record</a>
+
+    <h3 style="color:red;">Thank You!</h3>
+
+</body>
+</html>

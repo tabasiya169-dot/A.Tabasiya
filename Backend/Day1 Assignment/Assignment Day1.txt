@@ -1,0 +1,93 @@
+1. Write About Interpreter and Compiler
+
+Interpreter
+An interpreter is a program that translates and executes source code line by line. It converts the program into a form that the computer can understand and execute.
+
+Advantages of Interpreter:
+
+1. It executes the program line by line.
+
+2. It is easy to find and correct errors.
+
+3. It does not usually create a separate executable file.
+
+4. It is useful for testing and debugging programs.
+
+Example: Python uses an interpreter to execute Python code.
+
+Compiler
+
+A compiler is a program that translates the entire source code into machine code before execution. It helps the computer execute the translated program.
+Advantages of Compiler:
+
+1. It translates the entire program before execution.
+
+2. It reports compilation errors before execution.
+
+3. It can generate an executable file.
+
+4. Compiled programs generally execute faster.
+
+
+Examples: C and C++ commonly use compilers.
+
+Difference Between Interpreter and Compiler
+
+Interpreter:
+
+1. Executes code line by line.
+
+2. Reports errors during execution.
+
+3. Usually does not create a separate executable file.
+
+4. Execution may be slower.
+
+
+Compiler:
+
+1. Translates the entire program before execution.
+
+2. Reports compilation errors before execution.
+
+3. Can generate an executable file.
+
+4. Compiled programs generally execute faster.
+
+
+
+Conclusion
+
+Both interpreters and compilers translate programming code into a form that a computer can execute. They help programmers develop and run programs.
+
+
+
+
+2. Object-Oriented Programming Approach
+
+Introduction:
+Object-Oriented Programming (OOP) is a programming approach based on classes and objects. It helps to organize and reuse code.
+
+Class:
+A class is a blueprint for creating objects. It defines the properties and methods of an object.
+
+Object:
+An object is an instance of a class. It contains data and uses the methods defined in the class.
+
+Main Principles of OOP:
+Encapsulation: Combines data and methods into a single unit.
+
+Inheritance: Allows one class to use the properties and methods of another class.
+
+Polymorphism: Allows the same method to behave differently in different situations.
+
+Abstraction: Hides unnecessary details and shows essential features.
+
+Advantages of OOP:
+Code reusability.
+Easy to maintain.
+Better code organization.
+Easy to understand.
+
+Conclusion:
+OOP helps to develop programs that are organized, reusable, and easy to maintain.
